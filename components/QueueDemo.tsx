@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import type { Copy } from "@/lib/copy";
 
 /** Replays the before and after of the Redis queue change in real time. */
-export function QueueDemo() {
+export function QueueDemo({ t }: { t: Copy["demo"] }) {
   const [run, setRun] = useState(0);
   const [running, setRunning] = useState(false);
 
@@ -17,8 +18,8 @@ export function QueueDemo() {
       <div className="lanes" key={run}>
         <div className="lane">
           <p>
-            <span>Before, the shopper waits for all the work</span>
-            <strong>3 s</strong>
+            <span>{t.before}</span>
+            <strong>{t.beforeTime}</strong>
           </p>
           <div className="track">
             <i className="bar wait slow" onAnimationEnd={() => setRunning(false)} />
@@ -26,8 +27,8 @@ export function QueueDemo() {
         </div>
         <div className="lane">
           <p>
-            <span>After, a queue worker finishes it in the background</span>
-            <strong>0.3 s</strong>
+            <span>{t.after}</span>
+            <strong>{t.afterTime}</strong>
           </p>
           <div className="track">
             <i className="bar wait fast" />
@@ -35,13 +36,10 @@ export function QueueDemo() {
           </div>
         </div>
       </div>
-      <button type="button" onClick={send} disabled={running}>
-        {running ? "Sending" : run ? "Send it again" : "Send a request"}
+      <button className="button" type="button" onClick={send} disabled={running}>
+        {running ? t.sending : run ? t.again : t.send}
       </button>
-      <figcaption>
-        Plays at real speed. Response times are the approximate figures I measured; the length of the background work is
-        illustrative.
-      </figcaption>
+      <figcaption>{t.caption}</figcaption>
     </figure>
   );
 }

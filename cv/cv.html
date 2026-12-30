@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Fikri Ahmadi, Software Engineer, CV</title>
+<style>
+@font-face{font-family:Mona;src:url(../app/mona-sans.woff2);font-weight:200 900;font-stretch:75% 125%}
+@page{size:A4;margin:16mm 17mm 17mm}
+*{box-sizing:border-box}
+body{margin:0;font:400 10pt/1.45 Mona,Arial,sans-serif;color:#131a33}
+h1{margin:0;font-size:27pt;font-weight:640;font-stretch:112%;letter-spacing:-.03em;line-height:1}
+.role{margin:5pt 0 0;font-size:12.5pt;color:#27468f;font-weight:560}
+.links{margin:7pt 0 0;font-size:9pt;white-space:nowrap}
+a{color:inherit;text-decoration:none}
+h2{margin:15pt 0 5pt;padding-top:6pt;border-top:1.5pt solid #16244f;font-size:12pt;font-weight:640;break-after:avoid}
+h3{margin:9pt 0 0;font-size:10.5pt;font-weight:620;display:flex;justify-content:space-between;gap:12pt;break-after:avoid}
+h3 span{font-weight:400;color:#5a6076;white-space:nowrap}
+p{margin:0}
+ul{margin:3pt 0 0;padding-left:12pt}
+li{margin:2pt 0;break-inside:avoid}
+li::marker{color:#27468f}
+dl{margin:0;display:grid;grid-template-columns:34mm 1fr;gap:2.5pt 6mm}
+dt{font-weight:600}dd{margin:0}
+</style>
+<h1>Fikri Ahmadi</h1>
+<p class="role">Software Engineer</p>
+<p class="links">Klaten, Central Java, Indonesia &nbsp;|&nbsp; <a href="mailto:fikrius@gmail.com">fikrius@gmail.com</a> &nbsp;|&nbsp; <a href="https://fikrius.github.io">fikrius.github.io</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/fikrius">linkedin.com/in/fikrius</a> &nbsp;|&nbsp; <a href="https://github.com/fikrius">github.com/fikrius</a></p>
+
+<h2>Professional summary</h2>
+<p>Software Engineer with 6+ years of practical experience developing, maintaining, testing, and improving web applications, backend services, REST APIs, and third-party integrations. Holds a Bachelor’s degree in Informatics Engineering and has hands-on experience with PHP, Python, JavaScript, Golang, ASP.NET Core, relational databases, Git, and automated testing. Able to translate requirements into maintainable features, read and improve existing code, debug production issues, and collaborate across engineering and business teams. Values clean code, SOLID principles, clear documentation, code review feedback, and reliable delivery. Open to remote, freelance and full-time work.</p>
+
+<h2>Technical skills</h2>
+<dl>
+<dt>Programming</dt><dd>PHP, Python, JavaScript, Golang, C# / ASP.NET Core</dd>
+<dt>Frameworks</dt><dd>Laravel, Yii, CodeIgniter, FastAPI, Gin, Next.js, Vue.js, ASP.NET Core</dd>
+<dt>Web and integration</dt><dd>RESTful APIs, API integration, authentication (JWT and OAuth 2.0 concepts), microservices</dd>
+<dt>Database</dt><dd>MySQL, PostgreSQL, SQL Server, Redis, relational data modeling, query optimization, caching</dd>
+<dt>Testing and debugging</dt><dd>PHPUnit, Pest, API testing, Postman, k6, wrk, debugging, Burp Suite, SQLMap</dd>
+<dt>Workflow</dt><dd>Git, GitHub, GitLab, Azure DevOps, code review collaboration, technical documentation, Agile/Scrum</dd>
+<dt>DevOps and tools</dt><dd>Linux, Docker, Jenkins CI/CD, Nginx, AWS S3, Redis queues</dd>
+<dt>Foundations</dt><dd>Data structures, algorithms, OOP, SOLID principles, design patterns, clean code</dd>
+</dl>
+
+<h2>Professional experience</h2>
+<h3>Fullstack Developer, Akhdani Reka Solusi, Yogyakarta <span>January 2026 – Present</span></h3>
+<ul>
+<li>Implement and maintain enterprise application features using ASP.NET Core for backend services and Next.js for frontend components, based on business requirements.</li>
+<li>Develop notification workflows and application components that support business processes and communication between systems.</li>
+<li>Investigate application issues, assess security risks, debug defects, and implement fixes to improve reliability and maintainability.</li>
+<li>Contribute to projects including Vendor Invoicing Portal (PLN), P-Moniv (Pertamina), and E-RJPP (PLN), collaborating with technical and business stakeholders.</li>
+</ul>
+<h3>Software Engineer, K24Klik, Yogyakarta <span>March 2021 – January 2026</span></h3>
+<ul>
+<li>Developed, maintained, and enhanced e-commerce backend applications using PHP and Golang, implementing features and REST APIs from functional requirements.</li>
+<li>Integrated internal and third-party services, including payment gateways (Midtrans, DOKU, DANA, ShopeePay, QRIS, GoPay, BCA, OVO), courier services, and marketplace APIs.</li>
+<li>Designed Redis-backed queue processing for resource-intensive operations, reducing API response time from approximately 3 seconds to 300 milliseconds.</li>
+<li>Optimized SQL queries and introduced Redis caching to reduce database connection load and improve application scalability.</li>
+<li>Created Python scripts for web scraping, automated tasks, and data processing to reduce repetitive operational work.</li>
+<li>Improved product-page performance by applying PageSpeed recommendations, increasing the score from 40 to 80.</li>
+<li>Implemented and maintained JWT-based authentication and token-based authorization flows using OAuth 2.0 concepts for internal and external APIs.</li>
+<li>Wrote and executed tests, investigated defects, and performed security assessments using Burp Suite and SQLMap; worked with external penetration testers to remediate findings.</li>
+<li>Applied SOLID principles and modular design to keep code readable, maintainable, and easier to extend.</li>
+</ul>
+<h3>Backend Developer, Freelance Projects, Remote <span>2019 – 2023</span></h3>
+<ul>
+<li>Designed and delivered Laravel-based web applications and REST APIs, translating client requirements into working features and supporting implementation through delivery.</li>
+<li>Projects included a Pilkades voter-mapping system, a school health-screening reporting system for the Yogyakarta Health Department, and a tourism website with a dynamic CMS.</li>
+</ul>
+
+<h2>Selected project example</h2>
+<p><strong>Redis queue processing for e-commerce APIs.</strong> Identified slow responses caused by heavy synchronous processing. Designed a queue-based workflow using Redis to move time-consuming tasks out of the request path, then validated the improvement through API response-time checks. The change reduced response time for the affected process from approximately 3 seconds to 300 milliseconds. Technologies: PHP, Redis, REST APIs, queue workers, and API testing.</p>
+
+<h2>Education</h2>
+<h3 style="margin-top:0">Bachelor of Informatics Engineering (Information Systems) <span>2016 – January 2021</span></h3>
+<p>Universitas Islam Indonesia (UII), Yogyakarta. GPA: 3.54 / 4.00</p>
+
+<h2>Certifications and additional information</h2>
+<ul>
+<li>PHP Unit Testing with PHPUnit, Udemy (2023)</li>
+<li>SOLID Principles in PHP, Udemy (2022)</li>
+<li>Building RESTful APIs in Laravel, Git for Teams, and MySQL Essential Training, LinkedIn Learning</li>
+<li>Guest lecture on SOLID Principles to approximately 200 students and lecturers at Universitas Islam Indonesia (2022)</li>
+<li>Languages: Indonesian and English</li>
+</ul>
+</html>

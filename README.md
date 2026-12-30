@@ -34,8 +34,10 @@ npm run build    # writes the static site to ./out
 
 | What | Where |
 | --- | --- |
-| Links, toolkit, courses | `lib/content.ts` |
-| Chapters | `components/Journey.tsx` |
+| Every sentence, in English and Indonesian | `lib/copy.ts` |
+| Links, toolkit, books, courses | `lib/content.ts` |
+| Order and structure of the chapters | `components/Journey.tsx` |
+| CV | edit `cv/cv.html`, open it in Chrome, print to `public/Fikri-Ahmadi-CV.pdf` |
 | Threads, dyes, and which tools belong to which job | `lib/threads.ts` |
 | Pictures | `app/photos/` (cut-outs are WebP with a transparent background) |
 | Colours, type, spacing, transition speed | top of `app/globals.css` |
@@ -49,3 +51,5 @@ the state and each thread moves to its new place with a CSS `transform` transiti
 With "reduce motion" turned on, the cloth changes at once.
 
 The typeface is Mona Sans by GitHub, under the licence in `app/mona-sans-LICENSE.txt`.
+
+To open the site in Indonesian, link to it with `?lang=id`.

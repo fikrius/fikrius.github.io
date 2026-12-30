@@ -1,21 +1,65 @@
+"use client";
+
 import { Loom } from "./Loom";
 import { QueueDemo } from "./QueueDemo";
-import { courses, nav, profile, shelf, toolkit } from "@/lib/content";
+import { useLang } from "./useLang";
+import { courses, profile, projects, shelf, toolkit } from "@/lib/content";
+import { copy, type Lang } from "@/lib/copy";
 
-type Photos = { press: string; portrait: string; lecture: string; books: string; football: string };
+type Photo = "portrait" | "press" | "badge" | "lecture" | "team" | "books" | "football";
+type Props = { photos: Record<Photo, string>; cv: string };
 
-export function Journey({ photos }: { photos: Photos }) {
+const languages: { code: Lang; name: string }[] = [
+  { code: "en", name: "English" },
+  { code: "id", name: "Bahasa Indonesia" },
+];
+
+export function Journey({ photos, cv }: Props) {
+  const [lang, setLang] = useLang();
+  const t = copy[lang];
+
+  const nav = [
+    ["#study", "2016"],
+    ["#freelance", "2019"],
+    ["#k24klik", "2021"],
+    ["#akhdani", "2026"],
+    ["#reading", t.offWork],
+    ["#contact", t.contactNav],
+  ];
+
+  const cvLink = (
+    <a className="button" href={cv} download>
+      {t.cv}
+    </a>
+  );
+
   return (
     <Loom>
       <header className="top">
-        <a href="#top">{profile.name}</a>
-        <nav aria-label="Chapters">
-          {nav.map((n) => (
-            <a key={n.href} href={n.href}>
-              {n.label}
+        <a className="home" href="#top">
+          {profile.name}
+        </a>
+        <nav aria-label={t.chapters}>
+          {nav.map(([href, label]) => (
+            <a key={href} href={href}>
+              {label}
             </a>
           ))}
         </nav>
+        <div className="lang" role="group" aria-label={t.language}>
+          {languages.map((l) => (
+            <button
+              key={l.code}
+              type="button"
+              lang={l.code}
+              aria-label={l.name}
+              aria-pressed={lang === l.code}
+              onClick={() => lang !== l.code && setLang(l.code)}
+            >
+              {l.code.toUpperCase()}
+            </button>
+          ))}
+        </div>
       </header>
 
       <main>
@@ -25,153 +69,130 @@ export function Journey({ photos }: { photos: Photos }) {
             Ahmadi
           </h1>
           <div className="plate portrait">
-            <img src={photos.portrait} alt="Fikri Ahmadi, smiling, in a buttoned shirt" fetchPriority="high" />
+            <img src={photos.portrait} alt={t.portraitAlt} fetchPriority="high" />
           </div>
-          <p className="lead">
-            Software engineer from Klaten, Central Java. I build and look after the backends behind online orders,
-            payments and vendor invoices.
-          </p>
-          <p className="note">
-            The cloth is lurik, the striped weave Klaten is known for. Every thread is a tool I have worked with. Scroll,
-            and it is woven again from the first one.
-          </p>
+          <p className="lead">{t.lead}</p>
+          <div className="offer">
+            {cvLink}
+            <p>{t.open}</p>
+          </div>
+          <p className="note">{t.note}</p>
         </section>
 
         <section className="chapter" id="study" data-cloth="study">
           <h2>
             <span className="year">2016</span>
-            <span>Informatics at Universitas Islam Indonesia</span>
+            <span>{t.study.title}</span>
           </h2>
-          <p className="when">Yogyakarta, 2016 to January 2021</p>
-          <p>
-            A bachelor’s degree in informatics engineering, specialising in information systems. I finished with a GPA of
-            3.54 out of 4.00, and I was already taking client work before I did.
-          </p>
+          <p className="when">{t.study.when}</p>
+          <p>{t.study.body}</p>
         </section>
 
         <section className="chapter" id="press" data-cloth="press">
-          <h2 className="word">Writing</h2>
+          <h2 className="word">{t.press.title}</h2>
           <p>
-            While I was studying I joined LPM Profesi, the student press of UII’s Faculty of Industrial Technology, and
-            wrote for its site, <a href="https://lpmprofesi.id">lpmprofesi.id</a>.
+            {t.press.body} <a href={profile.press}>lpmprofesi.id</a>.
           </p>
           <div className="plate press">
-            <img src={photos.press} alt="Members of LPM Profesi holding the group’s banner" loading="lazy" />
+            <img src={photos.press} alt={t.press.alt} loading="lazy" />
           </div>
         </section>
 
         <section className="chapter" id="freelance" data-cloth="freelance">
           <h2>
             <span className="year">2019</span>
-            <span>Freelance backend developer</span>
+            <span>{t.freelance.title}</span>
           </h2>
-          <p className="when">Remote, 2019 to 2023</p>
-          <p>
-            I built Laravel applications and REST APIs for clients, from working out what they needed through to
-            delivery.
-          </p>
+          <p className="when">{t.freelance.when}</p>
+          <p>{t.freelance.body}</p>
           <ul>
-            <li>A voter-mapping system for Pilkades, the elections for village heads.</li>
-            <li>A school health-screening reporting system for the Yogyakarta Health Department.</li>
-            <li>A tourism website with its own content management system.</li>
+            {t.freelance.list.map((item, i) => (
+              <li key={i}>{item}</li>
+            ))}
           </ul>
         </section>
 
         <section className="chapter" id="k24klik" data-cloth="k24">
           <h2>
             <span className="year">2021</span>
-            <span>Software engineer, K24Klik</span>
+            <span>{t.k24.title}</span>
           </h2>
-          <p className="when">Yogyakarta, March 2021 to January 2026</p>
-          <p>
-            Almost five years on e-commerce backends, in PHP and Go. I built features and APIs, connected the shop to the
-            services around it, and made it faster.
-          </p>
+          <p className="when">{t.k24.when}</p>
+          <p>{t.k24.body}</p>
+          <div className="pass">
+            <img src={photos.badge} width={780} height={1400} alt={t.k24.badgeAlt} loading="lazy" />
+          </div>
 
-          <h3>Taking slow work out of the request</h3>
-          <p>
-            Some API responses took about three seconds because heavy work ran while the shopper waited. I moved that
-            work into a Redis queue, and the response came down to about 300 milliseconds.
-          </p>
-          <QueueDemo />
+          <h3>{t.k24.queueTitle}</h3>
+          <p>{t.k24.queueBody}</p>
+          <QueueDemo t={t.demo} />
 
-          <h3>Getting orders paid and delivered</h3>
-          <p>
-            I integrated Midtrans, DOKU, DANA, ShopeePay, QRIS, GoPay, BCA and OVO, along with courier services and
-            marketplace APIs.
-          </p>
+          <h3>{t.k24.payTitle}</h3>
+          <p>{t.k24.payBody}</p>
 
-          <h3>Keeping it quick and safe</h3>
+          <h3>{t.k24.safeTitle}</h3>
           <ul>
-            <li>Tuned SQL queries and added Redis caching to take load off the database.</li>
-            <li>Raised the product page’s PageSpeed score from 40 to 80.</li>
-            <li>Built and maintained JWT login and token-based access for internal and external APIs.</li>
-            <li>
-              Tested our own systems with Burp Suite and SQLMap, and fixed what external penetration testers found.
-            </li>
-            <li>Wrote Python scripts that took over repetitive data work.</li>
+            {t.k24.safeList.map((item, i) => (
+              <li key={i}>{item}</li>
+            ))}
           </ul>
         </section>
 
         <section className="chapter" id="lecture" data-cloth="lecture">
           <h2>
             <span className="year">2022</span>
-            <span>Back at my university, teaching</span>
+            <span>{t.lecture.title}</span>
           </h2>
+          <p>{t.lecture.body}</p>
           <p>
-            On 5 July 2022 I gave a public lecture for the application development course: what the SOLID principles
-            mean, and how they hold up in real projects. About 200 students and lecturers joined, a year after I
-            graduated from the same department.
+            <a className="button" href={profile.lecture}>
+              {t.lecture.watch}
+            </a>
           </p>
           <div className="plate talk">
-            <img
-              src={photos.lecture}
-              alt="Announcement for the public lecture Prinsip SOLID: Konsep dan Implementasi di Dunia Industri, Universitas Islam Indonesia, 5 July 2022, with Fikri Ahmadi as the speaker"
-              loading="lazy"
-            />
+            <img src={photos.lecture} alt={t.lecture.alt} loading="lazy" />
+          </div>
+        </section>
+
+        <section className="chapter" id="team" data-cloth="team">
+          <h2 className="word">{t.team.title}</h2>
+          <p>{t.team.body}</p>
+          <div className="plate team">
+            <img src={photos.team} alt={t.team.alt} loading="lazy" />
           </div>
         </section>
 
         <section className="chapter" id="akhdani" data-cloth="akhdani">
           <h2>
             <span className="year">2026</span>
-            <span>Fullstack developer, Akhdani Reka Solusi</span>
+            <span>{t.akhdani.title}</span>
           </h2>
-          <p className="when">Yogyakarta, January 2026 to now</p>
-          <p>
-            A new stack, and projects for PLN and Pertamina. I build enterprise features with ASP.NET Core behind and Next.js in
-            front, including the notification workflows that keep systems and people in step.
-          </p>
+          <p className="when">{t.akhdani.when}</p>
+          <p>{t.akhdani.body}</p>
           <dl>
-            <div>
-              <dt>Vendor Invoicing Portal</dt>
-              <dd>PLN</dd>
-            </div>
-            <div>
-              <dt>E-RJPP</dt>
-              <dd>PLN</dd>
-            </div>
-            <div>
-              <dt>P-Moniv</dt>
-              <dd>Pertamina</dd>
-            </div>
+            {projects.map((p) => (
+              <div key={p.name}>
+                <dt>{p.name}</dt>
+                <dd>{p.client}</dd>
+              </div>
+            ))}
           </dl>
-          <p>I also trace defects, assess security risks and ship the fixes.</p>
+          <p>{t.akhdani.more}</p>
         </section>
 
         <section className="chapter" id="toolkit" data-cloth="all">
           <h2>
-            <span>Everything I work with</span>
+            <span>{t.tools.title}</span>
           </h2>
           <dl>
-            {toolkit.map((t) => (
-              <div key={t.area}>
-                <dt>{t.area}</dt>
-                <dd>{t.items}</dd>
+            {toolkit.map((items, i) => (
+              <div key={items}>
+                <dt>{t.tools.areas[i]}</dt>
+                <dd>{items}</dd>
               </div>
             ))}
           </dl>
-          <h3>Courses along the way</h3>
+          <h3>{t.tools.courses}</h3>
           <ul>
             {courses.map((c) => (
               <li key={c}>{c}</li>
@@ -180,46 +201,41 @@ export function Journey({ photos }: { photos: Photos }) {
         </section>
 
         <section className="chapter" id="reading" data-cloth="reading">
-          <h2 className="word">Reading</h2>
-          <p>Away from work I read. Often it is still about software, and this is the stack on my desk.</p>
-          <img
-            className="wide"
-            src={photos.books}
-            width={1600}
-            height={960}
-            alt="Five software books stacked on a desk"
-            loading="lazy"
-          />
+          <h2 className="word">{t.reading.title}</h2>
+          <p>{t.reading.body}</p>
+          <img className="wide" src={photos.books} width={1600} height={960} alt={t.reading.alt} loading="lazy" />
           <dl className="shelf">
             {shelf.map((b) => (
               <div key={b.title}>
                 <dt>{b.title}</dt>
-                <dd>{b.by}</dd>
+                <dd>{b.by.join(` ${t.reading.and} `)}</dd>
               </div>
             ))}
           </dl>
         </section>
 
         <section className="chapter" id="football" data-cloth="football">
-          <h2 className="word">Football</h2>
-          <p>And when I have been sitting for too long, I play football.</p>
+          <h2 className="word">{t.football.title}</h2>
+          <p>{t.football.body}</p>
           <div className="plate pitch">
-            <img src={photos.football} alt="Fikri Ahmadi on the pitch, about to reach the ball" loading="lazy" />
+            <img src={photos.football} alt={t.football.alt} loading="lazy" />
           </div>
         </section>
 
         <section className="chapter contact" id="contact" data-cloth="all">
           <h2>
-            <span>Have something to build? Write to me.</span>
+            <span>{t.contact.title}</span>
           </h2>
+          <p>{t.contact.open}</p>
           <a className="mail" href={`mailto:${profile.email}`}>
             {profile.email}
           </a>
-          <p>
+          <p className="links">
+            {cvLink}
             <a href={profile.linkedin}>LinkedIn</a>
             <a href={profile.github}>GitHub</a>
           </p>
-          <p className="when">I speak Indonesian and English.</p>
+          <p className="when">{t.contact.speak}</p>
         </section>
       </main>
     </Loom>

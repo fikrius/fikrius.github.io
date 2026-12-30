@@ -164,6 +164,30 @@ a:hover {
   text-decoration-line: underline;
 }
 
+.lang {
+  display: flex;
+}
+
+.lang button {
+  min-width: 2.4rem;
+  min-height: 2.4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  font: inherit;
+  cursor: pointer;
+}
+
+.lang button:hover {
+  color: var(--ink);
+}
+
+.lang [aria-pressed="true"] {
+  color: var(--ink);
+  box-shadow: inset 0 -3px var(--blue);
+}
+
 .hero {
   min-height: calc(100svh - 4.5rem);
   display: flex;
@@ -234,11 +258,13 @@ h1 {
   object-position: 50% 50%;
 }
 
-.press {
+.press,
+.team {
   width: calc(var(--loom) * 0.85);
 }
 
-.press img {
+.press img,
+.team img {
   object-position: 50% 50%;
 }
 
@@ -253,6 +279,26 @@ h1 {
   height: 88%;
 }
 
+.team {
+  background: var(--sky);
+}
+
+/* The staff card, laid flat. */
+.pass {
+  max-width: 36em;
+  margin-top: 2rem;
+  padding: 2.5rem;
+  background: var(--sky);
+}
+
+.pass img {
+  display: block;
+  width: auto;
+  height: 21rem;
+  margin-inline: auto;
+  border-radius: 0.75rem;
+}
+
 .wide {
   display: block;
   width: 100%;
@@ -265,6 +311,20 @@ h1 {
   font-size: clamp(1.25rem, 1.65vw, 1.625rem);
   line-height: 1.4;
   text-wrap: pretty;
+}
+
+.offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.offer p {
+  flex: 1 1 13rem;
+  font-weight: 560;
+  line-height: 1.35;
 }
 
 .note {
@@ -456,22 +516,26 @@ dt {
   }
 }
 
-button {
+.button {
+  display: inline-flex;
+  align-items: center;
   min-height: 2.75rem;
-  padding: 0 1.25rem;
+  padding: 0.35rem 1.25rem;
   border: 0;
   background: var(--blue);
   color: #fff;
   font: inherit;
   font-weight: 560;
+  line-height: 1.25;
+  text-decoration: none;
   cursor: pointer;
 }
 
-button:hover {
-  background: var(--ink);
+.button:hover {
+  background: var(--navy);
 }
 
-button:disabled {
+.button:disabled {
   background: var(--soft);
   cursor: default;
 }
@@ -500,13 +564,24 @@ figcaption {
   line-height: 1.2;
 }
 
-.contact p a {
-  margin-right: 1.5rem;
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
 }
 
-@media (max-width: 1180px) {
-  .top > a {
+::view-transition-group(root) {
+  animation-duration: 260ms;
+}
+
+@media (max-width: 1240px) {
+  .top .home {
     display: none;
+  }
+
+  .top nav {
+    gap: 0.8rem;
   }
 }
 
@@ -548,8 +623,15 @@ figcaption {
     position: static;
   }
 
-  .top > a {
-    display: none;
+  .top .home {
+    display: block;
+  }
+
+  .top nav {
+    order: 1;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.5rem;
   }
 
   .hero {
@@ -581,6 +663,10 @@ figcaption {
 
   .chapter .press {
     aspect-ratio: 1250 / 760;
+  }
+
+  .chapter .team {
+    aspect-ratio: 1860 / 998;
   }
 
   .chapter .pitch {

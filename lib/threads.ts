@@ -36,7 +36,7 @@ export const books: Thread[] = [
 
 export const warp: Thread[] = [...threads, ...books];
 
-export type ClothState = "press" | "lecture" | "reading" | "football" | "hero" | "all" | "study" | "freelance" | "k24" | "akhdani";
+export type ClothState = "team" | "press" | "lecture" | "reading" | "football" | "hero" | "all" | "study" | "freelance" | "k24" | "akhdani";
 
 const k24 = ["php", "rest", "go", "redis", "sql", "python", "auth", "security"];
 const everyTool = threads.map((t) => t.id);
@@ -49,6 +49,7 @@ const inUse: Record<ClothState, string[]> = {
   all: everyTool,
   study: [],
   press: [],
+  team: [],
   freelance: ["php", "laravel", "rest"],
   k24,
   akhdani: ["aspnet", "next"],
@@ -62,6 +63,7 @@ const usedBefore: Record<ClothState, string[]> = {
   all: [],
   study: [],
   press: [],
+  team: ["laravel", ...k24],
   freelance: [],
   k24: ["laravel"],
   akhdani: ["php", "laravel", "rest", "go", "redis", "sql", "python", "auth", "security"],
@@ -77,6 +79,7 @@ export const clothWidth: Record<ClothState, number> = {
   all: 1,
   study: 0.62,
   press: 0.15,
+  team: 0.15,
   freelance: 0.66,
   k24: 0.78,
   akhdani: 0.66,
