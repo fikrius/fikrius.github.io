@@ -12,6 +12,7 @@ export const nav = [
   { href: "#freelance", label: "2019" },
   { href: "#k24klik", label: "2021" },
   { href: "#akhdani", label: "2026" },
+  { href: "#reading", label: "Off work" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -21,6 +22,14 @@ export const toolkit = [
   { area: "Data", items: "MySQL, PostgreSQL, SQL Server, Redis" },
   { area: "Testing", items: "PHPUnit, Pest, Postman, k6, wrk, Burp Suite, SQLMap" },
   { area: "Delivery", items: "Git, GitHub, GitLab, Azure DevOps, Docker, Jenkins, Nginx, Linux, AWS S3" },
+];
+
+export const shelf = [
+  { title: "The Pragmatic Programmer", by: "David Thomas and Andrew Hunt" },
+  { title: "Refactoring", by: "Martin Fowler" },
+  { title: "Building Microservices", by: "Sam Newman" },
+  { title: "Unit Testing", by: "Vladimir Khorikov" },
+  { title: "Clean Architecture", by: "Robert C. Martin" },
 ];
 
 export const courses = [

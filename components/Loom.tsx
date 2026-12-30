@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
-import { clothWidth, threads, weave, type ClothState } from "@/lib/threads";
+import { clothWidth, warp, weave, type ClothState } from "@/lib/threads";
 
 /**
  * Holds the cloth in place and re-weaves it as chapters pass the middle of
@@ -32,7 +32,7 @@ export function Loom({ children }: { children: ReactNode }) {
   return (
     <div className="loom">
       <div className="cloth" aria-hidden="true" style={{ "--t": clothWidth[state] } as CSSProperties}>
-        {threads.map((thread, i) => {
+        {warp.map((thread, i) => {
           const { x, w, mode } = placed[i];
           return (
             <div

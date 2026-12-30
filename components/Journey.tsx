@@ -1,8 +1,10 @@
 import { Loom } from "./Loom";
 import { QueueDemo } from "./QueueDemo";
-import { courses, nav, profile, toolkit } from "@/lib/content";
+import { courses, nav, profile, shelf, toolkit } from "@/lib/content";
 
-export function Journey({ photo }: { photo: string }) {
+type Photos = { portrait: string; lecture: string; books: string; football: string };
+
+export function Journey({ photos }: { photos: Photos }) {
   return (
     <Loom>
       <header className="top">
@@ -22,14 +24,9 @@ export function Journey({ photo }: { photo: string }) {
             Fikri <br />
             Ahmadi
           </h1>
-          <img
-            className="portrait"
-            src={photo}
-            width={890}
-            height={1530}
-            alt="Fikri Ahmadi, smiling, in a blue shirt"
-            fetchPriority="high"
-          />
+          <div className="plate portrait">
+            <img src={photos.portrait} alt="Fikri Ahmadi, smiling, in a buttoned shirt" fetchPriority="high" />
+          </div>
           <p className="lead">
             Software engineer from Klaten, Central Java. I build and look after the backends behind online orders,
             payments and vendor invoices.
@@ -105,15 +102,20 @@ export function Journey({ photo }: { photo: string }) {
           </ul>
         </section>
 
-        <section className="chapter" id="lecture" data-cloth="k24">
+        <section className="chapter" id="lecture" data-cloth="lecture">
           <h2>
             <span className="year">2022</span>
             <span>Back at my university, teaching</span>
           </h2>
           <p>
-            I gave a guest lecture on SOLID principles to about 200 students and lecturers at Universitas Islam
-            Indonesia, a year after graduating.
+            On 5 July 2022 I gave a public lecture for the application development course: what the SOLID principles
+            mean, and how they hold up in real projects. About 200 students and lecturers joined, a year after I
+            graduated from the same department.
           </p>
+          <div className="plate talk">
+            <p lang="id">Prinsip SOLID: Konsep dan Implementasi di Dunia Industri</p>
+            <img src={photos.lecture} alt="Fikri Ahmadi in a checked shirt, from the lecture announcement" loading="lazy" />
+          </div>
         </section>
 
         <section className="chapter" id="akhdani" data-cloth="akhdani">
@@ -161,6 +163,36 @@ export function Journey({ photo }: { photo: string }) {
               <li key={c}>{c}</li>
             ))}
           </ul>
+        </section>
+
+        <section className="chapter" id="reading" data-cloth="reading">
+          <h2 className="word">Reading</h2>
+          <p>Away from work I read. Often it is still about software, and this is the stack on my desk.</p>
+          <img
+            className="wide"
+            src={photos.books}
+            width={1600}
+            height={960}
+            alt="Five software books stacked on a desk"
+            loading="lazy"
+          />
+          <dl className="shelf">
+            {shelf.map((b) => (
+              <div key={b.title}>
+                <dt>{b.title}</dt>
+                <dd>{b.by}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section className="chapter" id="football" data-cloth="football">
+          <h2 className="word">Football</h2>
+          <p>And when I have been sitting for too long, I play football.</p>
+          <p className="when">Photo by vpdsstory</p>
+          <div className="plate pitch">
+            <img src={photos.football} alt="Fikri Ahmadi on the pitch, about to reach the ball" loading="lazy" />
+          </div>
         </section>
 
         <section className="chapter contact" id="contact" data-cloth="all">

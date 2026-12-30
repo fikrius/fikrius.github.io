@@ -37,7 +37,7 @@ npm run build    # writes the static site to ./out
 | Links, toolkit, courses | `lib/content.ts` |
 | Chapters | `components/Journey.tsx` |
 | Threads, dyes, and which tools belong to which job | `lib/threads.ts` |
-| Your photo | replace `app/fikri.jpg` (tall crop, about 1000 px wide) |
+| Pictures | `app/photos/` (cut-outs are WebP with a transparent background) |
 | Colours, type, spacing, transition speed | top of `app/globals.css` |
 
 To add a job: add its state to `lib/threads.ts`, then add a `<section data-cloth="...">` in `Journey.tsx`.

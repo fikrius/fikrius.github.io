@@ -25,18 +25,38 @@ export const threads: Thread[] = [
   { id: "next", name: "Next.js", ...navy },
 ];
 
-export type ClothState = "hero" | "all" | "study" | "freelance" | "k24" | "akhdani";
+// On the reading chapter the threads become the spines of these books.
+export const books: Thread[] = [
+  { id: "pragmatic", name: "The Pragmatic Programmer", ...navy },
+  { id: "refactoring", name: "Refactoring", ...blue },
+  { id: "microservices", name: "Building Microservices", ...mist },
+  { id: "unit-testing", name: "Unit Testing", ...navy },
+  { id: "clean-architecture", name: "Clean Architecture", ...sky },
+];
+
+export const warp: Thread[] = [...threads, ...books];
+
+export type ClothState = "lecture" | "reading" | "football" | "hero" | "all" | "study" | "freelance" | "k24" | "akhdani";
+
+const k24 = ["php", "rest", "go", "redis", "sql", "python", "auth", "security"];
+const everyTool = threads.map((t) => t.id);
 
 const inUse: Record<ClothState, string[]> = {
-  hero: threads.map((t) => t.id),
-  all: threads.map((t) => t.id),
+  lecture: k24,
+  reading: books.map((b) => b.id),
+  football: everyTool,
+  hero: everyTool,
+  all: everyTool,
   study: [],
   freelance: ["php", "laravel", "rest"],
-  k24: ["php", "rest", "go", "redis", "sql", "python", "auth", "security"],
+  k24,
   akhdani: ["aspnet", "next"],
 };
 
 const usedBefore: Record<ClothState, string[]> = {
+  lecture: ["laravel"],
+  reading: everyTool,
+  football: [],
   hero: [],
   all: [],
   study: [],
@@ -47,7 +67,11 @@ const usedBefore: Record<ClothState, string[]> = {
 
 // How much of the loom's width the cloth fills in each chapter.
 export const clothWidth: Record<ClothState, number> = {
-  hero: 0.42, // the portrait fills the rest
+  // In these three a picture fills the rest of the loom.
+  hero: 0.42,
+  lecture: 0.42,
+  football: 0.42,
+  reading: 0.78,
   all: 1,
   study: 0.62,
   freelance: 0.66,
@@ -55,13 +79,14 @@ export const clothWidth: Record<ClothState, number> = {
   akhdani: 0.66,
 };
 
-export type Placed = { x: number; w: number; mode: "use" | "past" | "bare" };
+export type Placed = { x: number; w: number; mode: "use" | "past" | "bare" | "none" };
 
 /** Position and width of every thread, as fractions of the cloth. */
 export function weave(state: ClothState): Placed[] {
-  const slots = threads.map((t) => {
+  const slots = warp.map((t) => {
     if (inUse[state].includes(t.id)) return { slot: 1, fill: 1, mode: "use" as const };
     if (usedBefore[state].includes(t.id)) return { slot: 0.16, fill: 0.7, mode: "past" as const };
+    if (books.includes(t)) return { slot: 0, fill: 0, mode: "none" as const };
     return { slot: 0.2, fill: 0.16, mode: "bare" as const };
   });
   const total = slots.reduce((sum, s) => sum + s.slot, 0);

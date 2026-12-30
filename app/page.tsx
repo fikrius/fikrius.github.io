@@ -1,6 +1,13 @@
 import { Journey } from "@/components/Journey";
-import photo from "./fikri.jpg";
+import books from "./photos/books.webp";
+import football from "./photos/football.webp";
+import lecture from "./photos/lecture.webp";
+import portrait from "./photos/portrait.webp";
 
 export default function Page() {
-  return <Journey photo={photo.src} />;
+  return (
+    <Journey
+      photos={{ books: books.src, football: football.src, lecture: lecture.src, portrait: portrait.src }}
+    />
+  );
 }
