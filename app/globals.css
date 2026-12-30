@@ -225,22 +225,13 @@ h1 {
   height: 84%;
 }
 
+/* The announcement is square, so it gets more of the loom. */
 .talk {
-  background: var(--sky);
-}
-
-.talk p {
-  padding: 2rem 1.75rem;
-  color: var(--navy);
-  font-size: clamp(1.4rem, 2.35vw, 2.5rem);
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  width: calc(var(--loom) * 0.75);
 }
 
 .talk img {
-  height: 62%;
-  object-position: 0 100%;
+  object-position: 50% 50%;
 }
 
 .pitch {
@@ -580,14 +571,8 @@ figcaption {
     height: 90%;
   }
 
-  .talk,
-  .pitch {
-    aspect-ratio: 4 / 5 !important;
-  }
-
-  .talk p {
-    padding: 1.25rem;
-    font-size: 1.5rem;
+  .chapter .pitch {
+    aspect-ratio: 4 / 5;
   }
 
   .pitch img {

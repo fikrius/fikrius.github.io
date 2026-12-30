@@ -113,8 +113,11 @@ export function Journey({ photos }: { photos: Photos }) {
             graduated from the same department.
           </p>
           <div className="plate talk">
-            <p lang="id">Prinsip SOLID: Konsep dan Implementasi di Dunia Industri</p>
-            <img src={photos.lecture} alt="Fikri Ahmadi in a checked shirt, from the lecture announcement" loading="lazy" />
+            <img
+              src={photos.lecture}
+              alt="Announcement for the public lecture Prinsip SOLID: Konsep dan Implementasi di Dunia Industri, Universitas Islam Indonesia, 5 July 2022, with Fikri Ahmadi as the speaker"
+              loading="lazy"
+            />
           </div>
         </section>
 
@@ -189,7 +192,6 @@ export function Journey({ photos }: { photos: Photos }) {
         <section className="chapter" id="football" data-cloth="football">
           <h2 className="word">Football</h2>
           <p>And when I have been sitting for too long, I play football.</p>
-          <p className="when">Photo by vpdsstory</p>
           <div className="plate pitch">
             <img src={photos.football} alt="Fikri Ahmadi on the pitch, about to reach the ball" loading="lazy" />
           </div>

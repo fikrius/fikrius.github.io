@@ -69,7 +69,7 @@ const usedBefore: Record<ClothState, string[]> = {
 export const clothWidth: Record<ClothState, number> = {
   // In these three a picture fills the rest of the loom.
   hero: 0.42,
-  lecture: 0.42,
+  lecture: 0.25,
   football: 0.42,
   reading: 0.78,
   all: 1,
