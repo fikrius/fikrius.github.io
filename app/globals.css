@@ -234,6 +234,14 @@ h1 {
   object-position: 50% 50%;
 }
 
+.press {
+  width: calc(var(--loom) * 0.85);
+}
+
+.press img {
+  object-position: 50% 50%;
+}
+
 .pitch {
   background: linear-gradient(var(--mist) 86%, var(--sky) 86%);
 }
@@ -569,6 +577,10 @@ figcaption {
 
   .portrait img {
     height: 90%;
+  }
+
+  .chapter .press {
+    aspect-ratio: 1250 / 760;
   }
 
   .chapter .pitch {

@@ -2,7 +2,7 @@ import { Loom } from "./Loom";
 import { QueueDemo } from "./QueueDemo";
 import { courses, nav, profile, shelf, toolkit } from "@/lib/content";
 
-type Photos = { portrait: string; lecture: string; books: string; football: string };
+type Photos = { press: string; portrait: string; lecture: string; books: string; football: string };
 
 export function Journey({ photos }: { photos: Photos }) {
   return (
@@ -47,6 +47,17 @@ export function Journey({ photos }: { photos: Photos }) {
             A bachelor’s degree in informatics engineering, specialising in information systems. I finished with a GPA of
             3.54 out of 4.00, and I was already taking client work before I did.
           </p>
+        </section>
+
+        <section className="chapter" id="press" data-cloth="press">
+          <h2 className="word">Writing</h2>
+          <p>
+            While I was studying I joined LPM Profesi, the student press of UII’s Faculty of Industrial Technology, and
+            wrote for its site, <a href="https://lpmprofesi.id">lpmprofesi.id</a>.
+          </p>
+          <div className="plate press">
+            <img src={photos.press} alt="Members of LPM Profesi holding the group’s banner" loading="lazy" />
+          </div>
         </section>
 
         <section className="chapter" id="freelance" data-cloth="freelance">
