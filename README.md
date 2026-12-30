@@ -53,3 +53,8 @@ With "reduce motion" turned on, the cloth changes at once.
 The typeface is Mona Sans by GitHub, under the licence in `app/mona-sans-LICENSE.txt`.
 
 To open the site in Indonesian, link to it with `?lang=id`.
+
+## Security
+
+`npm run build` also runs `scripts/csp.mjs`, which writes a Content-Security-Policy into every page: only this site's own
+scripts, styles, fonts and images load. If you embed something from another site, such as a video, allow it there first.

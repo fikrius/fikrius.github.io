@@ -145,7 +145,7 @@ export function Journey({ photos, cv }: Props) {
           </h2>
           <p>{t.lecture.body}</p>
           <p>
-            <a className="button" href={profile.lecture}>
+            <a className="button" href={profile.lecture} target="_blank" rel="noopener noreferrer">
               {t.lecture.watch}
             </a>
           </p>
