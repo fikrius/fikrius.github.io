@@ -1,0 +1,51 @@
+# Fikri Ahmadi, work journey
+
+A one-page Next.js site, exported as static files and hosted free on GitHub Pages.
+
+## Put it online
+
+1. On GitHub, create a public repository named `<your-username>.github.io` (for example `fikrius.github.io`). Leave it empty.
+2. In that repository open Settings, then Pages, and set Source to **GitHub Actions**.
+3. From this folder, run:
+
+   ```sh
+   git init -b main
+   git add .
+   git commit -m "Work journey site"
+   git remote add origin https://github.com/<your-username>/<your-username>.github.io.git
+   git push -u origin main
+   ```
+
+The Actions tab shows the deploy. When it finishes, the site is at `https://<your-username>.github.io`.
+Every later push to `main` publishes again.
+
+Any other repository name works too: the site then lives at `https://<your-username>.github.io/<repository>/`,
+and the workflow sets the path for you.
+
+## Work on it
+
+```sh
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # writes the static site to ./out
+```
+
+## Change it
+
+| What | Where |
+| --- | --- |
+| Links, toolkit, courses | `lib/content.ts` |
+| Chapters | `components/Journey.tsx` |
+| Threads, dyes, and which tools belong to which job | `lib/threads.ts` |
+| Your photo | replace `app/fikri.jpg` (tall crop, about 1000 px wide) |
+| Colours, type, spacing, transition speed | top of `app/globals.css` |
+
+To add a job: add its state to `lib/threads.ts`, then add a `<section data-cloth="...">` in `Journey.tsx`.
+
+## How the transition works
+
+The cloth is one fixed element. When a chapter reaches the middle of the screen, an `IntersectionObserver` changes
+the state and each thread moves to its new place with a CSS `transform` transition. There is no animation library.
+With "reduce motion" turned on, the cloth changes at once.
+
+The typeface is Mona Sans by GitHub, under the licence in `app/mona-sans-LICENSE.txt`.

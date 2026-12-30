@@ -1,0 +1,520 @@
+:root {
+  --ground: #ffffff;
+  --ink: #131a33;
+  --soft: #5a6076;
+  --rule: #dddfe6;
+  --undyed: #d2d4dc;
+  --navy: #16244f;
+  --blue: #27468f;
+  --sky: #93a6d1;
+
+  /* The part of the screen the cloth hangs in, on wide screens. */
+  --loom: 52vw;
+  --weave: 1100ms cubic-bezier(0.65, 0, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--font-mona), system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+
+/* The cloth */
+
+.cloth {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: var(--loom);
+  overflow: hidden;
+  contain: strict;
+  pointer-events: none;
+}
+
+.thread {
+  --left: calc(1 - var(--t) + var(--x) * var(--t));
+  position: absolute;
+  inset: 0;
+}
+
+.yarn,
+.tag {
+  position: absolute;
+  transition:
+    transform var(--weave),
+    opacity 300ms linear;
+}
+
+/* One full-width sheet per thread, squeezed into place, so weaving
+   only ever animates transforms and never triggers layout. */
+.yarn {
+  inset: 0;
+  transform-origin: 0 0;
+  transform: translateX(calc(var(--left) * 100%)) scaleX(calc(var(--w) * var(--t) * 1.004));
+  background: var(--dye);
+  animation: string 1200ms cubic-bezier(0.65, 0, 0.2, 1) backwards;
+  animation-delay: calc(var(--i) * 45ms);
+}
+
+.yarn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--undyed);
+  opacity: 0;
+  transition: opacity 500ms linear;
+}
+
+[data-mode="bare"] .yarn::after {
+  opacity: 1;
+}
+
+.tag {
+  inset: 0;
+  transform: translateX(calc(var(--left) * 100% + min(0.6rem, (var(--w) * var(--t) * 100% - 1.3em) / 2)));
+  padding-bottom: 1.6rem;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  writing-mode: vertical-rl;
+  color: var(--tag);
+  font-weight: 560;
+  font-size: clamp(0.78rem, 1.15vw, 1rem);
+  line-height: 1.3;
+}
+
+[data-mode="past"] .tag,
+[data-mode="bare"] .tag {
+  opacity: 0;
+}
+
+@keyframes string {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* The story */
+
+.story {
+  width: calc(100vw - var(--loom));
+  padding: 0 clamp(1.25rem, 4vw, 4.5rem);
+}
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  margin-inline: -0.5rem;
+  padding: 1rem 0.5rem;
+  background: var(--ground);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.top nav {
+  display: flex;
+  gap: 1.1rem;
+}
+
+.top a {
+  padding-block: 0.4rem;
+  text-decoration-line: none;
+}
+
+.top a:hover {
+  text-decoration-line: underline;
+}
+
+.hero {
+  min-height: calc(100svh - 4.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 1.75rem;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+h1 {
+  margin-bottom: auto;
+  padding-top: 7vh;
+  font-size: clamp(4.25rem, 9vw, 11rem);
+  font-stretch: 115%;
+  font-weight: 640;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+/* Fills the part of the loom the hero cloth leaves open, and scrolls away. */
+.portrait {
+  position: absolute;
+  top: 0;
+  left: calc(100vw - var(--loom));
+  width: calc(var(--loom) * 0.58);
+  height: 100svh;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.lead {
+  max-width: 24em;
+  font-size: clamp(1.25rem, 1.65vw, 1.625rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.note {
+  max-width: 34em;
+  margin-top: 1.5rem;
+  color: var(--soft);
+}
+
+.chapter {
+  min-height: 100svh;
+  padding-block: 22vh 14vh;
+  scroll-margin-top: 0;
+}
+
+.chapter > p,
+.chapter > ul {
+  max-width: 36em;
+}
+
+h2 {
+  font-size: clamp(1.625rem, 2.4vw, 2.375rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h2 span {
+  display: block;
+}
+
+/* The year widens with the threads when its chapter is current. */
+h2 .year {
+  margin-bottom: 0.12em;
+  font-size: clamp(5rem, 12vw, 13rem);
+  font-weight: 640;
+  font-stretch: 75%;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  font-variant-numeric: lining-nums;
+  transition: font-stretch var(--weave);
+}
+
+[data-current] .year {
+  font-stretch: 118%;
+}
+
+.when {
+  margin-top: 0.5rem;
+  color: var(--soft);
+}
+
+.chapter > p:not(.when) {
+  margin-top: 1.5rem;
+}
+
+h3 {
+  margin-top: 3.5rem;
+  font-size: 1.3125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.chapter > h3 + p:not(.when) {
+  margin-top: 0.6rem;
+}
+
+ul {
+  margin-top: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+h3 + ul {
+  margin-top: 0.6rem;
+}
+
+li {
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+dl {
+  max-width: 36em;
+  margin-top: 2rem;
+}
+
+dl div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) 2.4fr;
+  gap: 1rem;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+#akhdani dl div {
+  grid-template-columns: 2.4fr 1fr;
+}
+
+dt {
+  font-weight: 600;
+}
+
+/* The queue replay */
+
+.demo {
+  max-width: 38em;
+  margin-top: 1.75rem;
+}
+
+.lane p {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  line-height: 1.35;
+}
+
+.lane strong {
+  flex: none;
+  font-size: 1.75rem;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+}
+
+.track {
+  position: relative;
+  height: 1.75rem;
+  margin: 0.4rem 0 1.25rem;
+  background: #f0f1f5;
+  overflow: hidden;
+}
+
+.bar {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+.wait {
+  background: var(--navy);
+}
+
+.slow {
+  width: 100%;
+}
+
+.fast {
+  width: 10%;
+}
+
+.work {
+  left: 10%;
+  width: 90%;
+  background: var(--sky);
+}
+
+[data-running] .slow {
+  animation: fill 3000ms linear backwards;
+}
+
+[data-running] .fast {
+  animation: fill 300ms linear backwards;
+}
+
+[data-running] .work {
+  animation: fill 2700ms 300ms linear backwards;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 0;
+  background: var(--blue);
+  color: #fff;
+  font: inherit;
+  font-weight: 560;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--ink);
+}
+
+button:disabled {
+  background: var(--soft);
+  cursor: default;
+}
+
+figcaption {
+  margin-top: 0.9rem;
+  color: var(--soft);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* Contact */
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.mail {
+  margin-top: 1.5rem;
+  font-size: clamp(1.5rem, 3.3vw, 3.25rem);
+  font-weight: 640;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.contact p a {
+  margin-right: 1.5rem;
+}
+
+/* Narrow screens: the cloth becomes a band across the top. */
+
+@media (max-width: 860px) {
+  :root {
+    --band: 7.5rem;
+    --drop: 7.5rem;
+  }
+
+  html {
+    scroll-padding-top: var(--band);
+  }
+
+  .cloth {
+    --t: 1 !important;
+    position: sticky;
+    inset: auto;
+    top: calc(var(--band) - var(--drop));
+    z-index: 2;
+    width: 100%;
+    height: var(--drop);
+    background: var(--ground);
+  }
+
+  .tag {
+    transform: translateX(calc(var(--left) * 100% + 0.2rem));
+    padding-bottom: 0.6rem;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+  }
+
+  .story {
+    width: 100%;
+  }
+
+  .top {
+    position: static;
+  }
+
+  .top > a {
+    display: none;
+  }
+
+  .hero {
+    min-height: 0;
+  }
+
+  h1 {
+    margin-bottom: 0;
+    padding-top: 0.5rem;
+  }
+
+  .portrait {
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    margin-block: 1.5rem;
+    object-position: 50% 16%;
+  }
+
+  .chapter {
+    min-height: 0;
+    padding-block: 4rem 5rem;
+  }
+
+  h2 .year {
+    font-size: clamp(5rem, 27vw, 9rem);
+  }
+
+  .contact {
+    min-height: calc(100svh - var(--band));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition: none !important;
+  }
+}
